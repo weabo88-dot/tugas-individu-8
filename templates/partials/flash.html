@@ -1,0 +1,9 @@
+{# Flash message: tampil sekali setelah redirect (PRG) #}
+{% with pesan = get_flashed_messages(with_categories=true) %}
+  {% for kategori, isi in pesan %}
+    <div class="alert alert-{{ kategori }} alert-dismissible fade show" role="alert">
+      {{ isi }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+    </div>
+  {% endfor %}
+{% endwith %}

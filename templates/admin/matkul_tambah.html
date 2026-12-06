@@ -1,0 +1,29 @@
+{% extends "admin/base_admin.html" %}
+{% from "_formhelpers.html" import render_field %}
+{% block title %}Tambah Mata Kuliah{% endblock %}
+{% block judul %}Tambah Mata Kuliah{% endblock %}
+
+{% block admin_content %}
+<div class="row">
+  <div class="col-12 col-lg-8">
+    {% include "partials/flash.html" %}
+
+    <form method="POST" action="{{ url_for('admin_matkul_tambah') }}" novalidate>
+      {{ form.hidden_tag() }}  {# token CSRF #}
+
+      <div class="row">
+        <div class="col-md-4">{{ render_field(form.kode, placeholder="14823xxx") }}</div>
+        <div class="col-md-8">{{ render_field(form.matkul, placeholder="Nama mata kuliah") }}</div>
+      </div>
+      <div class="row">
+        <div class="col-md-4">{{ render_field(form.semester) }}</div>
+        <div class="col-md-4">{{ render_field(form.sks) }}</div>
+        <div class="col-md-4">{{ render_field(form.nilai) }}</div>
+      </div>
+
+      {{ form.submit(class="btn btn-danger") }}
+      <a href="{{ url_for('admin_matkul') }}" class="btn btn-outline-secondary">Batal</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

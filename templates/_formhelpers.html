@@ -1,0 +1,14 @@
+{# Macro: label + input + pesan error di BAWAH field (Bootstrap) #}
+{% macro render_field(field, placeholder="", rows=None) %}
+  {% set kelas = ("form-select" if field.type == "SelectField" else "form-control") ~ " bg-dark text-light" ~ ("" if field.errors else " border-secondary") %}
+  {% set kw = {} %}
+  {% if placeholder %}{% set _ = kw.update({"placeholder": placeholder}) %}{% endif %}
+  {% if rows %}{% set _ = kw.update({"rows": rows}) %}{% endif %}
+  <div class="mb-3">
+    {{ field.label(class="form-label") }}
+    {{ field(class=kelas ~ (" is-invalid" if field.errors else ""), **kw) }}
+    {% if field.errors %}
+      <div class="invalid-feedback">{{ field.errors[0] }}</div>
+    {% endif %}
+  </div>
+{% endmacro %}

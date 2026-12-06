@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block title %}Akun Saya{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="card shadow p-4">
+        <h2>Selamat Datang, {{ user.nama }}!</h2>
+        <p>Username: {{ username }}</p>
+        <p>Role: {{ user.role }}</p>
+
+        <hr>
+
+        <h4>Pesan Saya</h4>
+
+        {% if pesan_saya %}
+            {% for pesan in pesan_saya %}
+                <div class="card mb-3 p-3">
+                    <strong>{{ pesan.nama }}</strong>
+                    <p>{{ pesan.subjek }}</p>
+                    <p>{{ pesan.pesan }}</p>
+                    <small>{{ pesan.waktu }}</small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Belum ada pesan yang dikirim.</p>
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}"
+           class="btn btn-danger mt-3">
+            Logout
+        </a>
+    </div>
+</div>
+{% endblock %}

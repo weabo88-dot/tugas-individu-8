@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_formhelpers.html" import render_field %}
+{% block title %}Kontak{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <h2 class="text-center mb-4">Hubungi Saya</h2>
+
+    {% include "partials/flash.html" %}
+
+    <form method="POST" action="{{ url_for('kontak') }}" novalidate>
+      {{ form.hidden_tag() }}  {# token CSRF #}
+
+      {{ render_field(form.nama, placeholder="Nama kamu") }}
+      {{ render_field(form.email, placeholder="nama@email.com") }}
+      {{ render_field(form.telepon, placeholder="08123456789") }}
+      {{ render_field(form.subjek) }}
+      {{ render_field(form.pesan, placeholder="Tulis pesanmu di sini...", rows=5) }}
+
+      <div class="d-grid">
+        {{ form.submit(class="btn btn-danger") }}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
